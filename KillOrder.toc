@@ -1,0 +1,9 @@
+## Interface: 20505
+## Title: Kill Order
+## Notes: Announces raid marker kill order and crowd controls to party or raid chat.
+## Notes-ptBR: Anuncia ordem de kill e controles de grupo com marcas de raid no chat do grupo ou raid.
+## Author: Codex
+## Version: 1.0.0
+## SavedVariables: KillingOrderDB, KillingOrderAnnouncerDB
+
+KillOrder.lua
