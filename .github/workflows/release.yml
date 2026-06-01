@@ -1,0 +1,38 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Build addon package
+        run: |
+          mkdir -p package/KillOrder
+          cp KillOrder.lua package/KillOrder/
+          cp KillOrder.toc package/KillOrder/
+          cd package
+          zip -r ../KillOrder.zip KillOrder
+
+      - name: Upload package artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: KillOrder
+          path: KillOrder.zip
+
+      - name: Publish GitHub release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: KillOrder.zip
