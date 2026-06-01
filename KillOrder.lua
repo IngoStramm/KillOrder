@@ -183,10 +183,35 @@ local function GetMarkToken(markId)
     return mark and mark.token or nil
 end
 
+local function CanUseRaidWarning()
+    if IsRaidLeader and IsRaidLeader() then
+        return true
+    end
+    if IsRaidOfficer and IsRaidOfficer() then
+        return true
+    end
+
+    local raidIndex = UnitInRaid and UnitInRaid("player")
+    if raidIndex and GetRaidRosterInfo then
+        local _, rank, _, _, _, _, _, _, _, role, isML = GetRaidRosterInfo(raidIndex)
+        if rank and rank > 0 then
+            return true
+        end
+        if role == "MAINTANK" or role == "MAINASSIST" then
+            return true
+        end
+        if isML then
+            return true
+        end
+    end
+
+    return false
+end
+
 local function GetGroupChannel()
     local db = EnsureDb()
     if IsInRaid and IsInRaid() then
-        if db.useRaidWarning and ((IsRaidLeader and IsRaidLeader()) or (IsRaidOfficer and IsRaidOfficer())) then
+        if db.useRaidWarning and CanUseRaidWarning() then
             return "RAID_WARNING"
         end
         return "RAID"
